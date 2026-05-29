@@ -50,6 +50,12 @@ def main():
                 pygame.quit()
                 return
 
+            for s in shots:
+                if a.collides_with(s):
+                    log_event("asteroid_shot")
+                    s.kill()
+                    a.split()
+
         screen.fill("black")
 
         for obj in drawable:
